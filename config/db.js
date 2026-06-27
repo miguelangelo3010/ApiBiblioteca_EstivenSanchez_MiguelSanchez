@@ -1,0 +1,23 @@
+const mongoose = require('mongoose');
+
+/**
+ * SeConecta la aplicación con MongoDB
+ */
+const conectarDB = async () => {
+    try {
+
+        await mongoose.connect(process.env.MONGO_URI);
+
+        console.log(' MongoDB conectado correctamente');
+
+    } catch (error) {
+
+        console.error(' Error al conectar con MongoDB');
+        console.error(error.message);
+
+        process.exit(1);
+
+    }
+};
+
+module.exports = conectarDB;
